@@ -2,6 +2,8 @@ package edu.touro.las.mcon364.func_prog.exercises;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
+import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -39,8 +41,9 @@ public class FunctionalInterfaceExercises {
      *
      */
     public static Supplier<Integer> currentYearSupplier() {
-      // TODO
-        return null;
+        LocalDate currentDate = LocalDate.now();
+        Supplier<Integer> currentYear = () -> currentDate.getYear();
+        return currentYear;
     }
 
     /**
@@ -48,8 +51,9 @@ public class FunctionalInterfaceExercises {
      * between 1 and 100.
      */
     public static Supplier<Integer> randomScoreSupplier() {
-        // TODO
-        return null;
+        Random random = new Random();
+        Supplier<Integer> randomInt = () -> random.nextInt(1, 100);
+        return randomInt;
     }
 
     // =========================================================
@@ -61,8 +65,9 @@ public class FunctionalInterfaceExercises {
      * a string is all uppercase.
      */
     public static Predicate<String> isAllUpperCase() {
-        // TODO
-        return null;
+       Predicate<String> predicateUpper = s -> s.equals(s.toUpperCase());
+       return predicateUpper;
+
     }
 
     /**
@@ -72,8 +77,8 @@ public class FunctionalInterfaceExercises {
      * Hint: consider chaining.
      */
     public static Predicate<Integer> positiveAndDivisibleByFive() {
-        // TODO
-        return null;
+        Predicate<Integer> posAndDivisible = i -> i % 5 == 0 && i > 0;
+        return posAndDivisible;
     }
 
     // =========================================================
@@ -87,8 +92,8 @@ public class FunctionalInterfaceExercises {
      * Formula: F = C * 9/5 + 32
      */
     public static Function<Double, Double> celsiusToFahrenheit() {
-        // TODO
-        return null;
+        Function<Double, Double> cfconverter = c -> c * 9/5 + 32;
+        return cfconverter;
     }
 
     /**
@@ -98,7 +103,7 @@ public class FunctionalInterfaceExercises {
      * Bonus: Make it case-insensitive.
      */
     public static Function<String, Integer> countVowels() {
-        // TODO
+        //Function<String, Integer> count =
         return null;
     }
 
