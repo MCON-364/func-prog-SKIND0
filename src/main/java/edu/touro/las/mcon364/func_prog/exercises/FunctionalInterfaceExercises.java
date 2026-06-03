@@ -1,5 +1,6 @@
 package edu.touro.las.mcon364.func_prog.exercises;
 
+import java.sql.Array;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
@@ -103,8 +104,39 @@ public class FunctionalInterfaceExercises {
      * Bonus: Make it case-insensitive.
      */
     public static Function<String, Integer> countVowels() {
-        //Function<String, Integer> count =
-        return null;
+//        Function<String, Integer> count = s -> {
+//            int num = 0;
+//            String lower = s.toLowerCase();
+//            for (int i = 0; i < lower.length(); i++) {
+//                char letter = lower.charAt(i);
+//                if (letter == 'a') {
+//                    num++;
+//                }
+//                if (letter == 'e') {
+//                    num++;
+//                }
+//                if (letter == 'i') {
+//                    num++;
+//                }
+//                if (letter == 'o') {
+//                    num++;
+//                }
+//                if (letter == 'u') {
+//                    num++;
+//                }
+//            }
+//            return num;
+//        };
+//        return count;
+        Function<String, Integer> count = s -> {
+            int num = 0;
+            String lower = s.toLowerCase();
+            for(int i = 0; i < s.length(); i++) {
+                char letter = lower.charAt(i);
+                if ("aeiou".indexOf(letter) >= 0) num++;
+            }
+            return num;
+        }; return count;
     }
 
     // =========================================================
@@ -119,8 +151,8 @@ public class FunctionalInterfaceExercises {
      * *** Hello ***
      */
     public static Consumer<String> starPrinter() {
-        // TODO
-        return null;
+        return t -> System.out.printf(" *** " + t + " ***");
+
     }
 
     /**
@@ -128,8 +160,7 @@ public class FunctionalInterfaceExercises {
      * of an integer.
      */
     public static Consumer<Integer> printSquare() {
-        // TODO
-        return null;
+        return s -> System.out.print( s * s);
     }
 
     // =========================================================
@@ -148,7 +179,21 @@ public class FunctionalInterfaceExercises {
      *  - Print them
      */
     public static void processStrings(List<String> values) {
-        // TODO
+//        for (String value : values) {
+//            if (value.length() > 3){
+//                String lower = value.toLowerCase();
+//                System.out.println(lower);
+//            }
+//        }
+        Predicate<String> filter = s -> s.length() > 3;
+        Function<String, String> lower = s -> s.toLowerCase();
+        Consumer<String> printer = s -> System.out.println(s);
+
+        for (String value : values) {
+            if (filter.test(value)) {
+                printer.accept(lower.apply(value));
+            }
+        }
     }
 
     /**
@@ -161,6 +206,16 @@ public class FunctionalInterfaceExercises {
      * Print only those above 70.
      */
     public static void generateAndFilterScores() {
-        // TODO
+        Random random = new Random();
+        Supplier<Integer> generate5 = () -> random.nextInt(90) + 10;
+        Predicate<Integer> filter70 = i -> i > 70;
+        Consumer<Integer> printer = s -> System.out.println(s);
+        int score = generate5.get();
+
+        for (int i = 1; i <= 5; i++) {
+            if (filter70.test(score)) {
+                printer.accept(score);
+            }
+        }
     }
 }
