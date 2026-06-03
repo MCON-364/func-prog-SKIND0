@@ -1,7 +1,9 @@
 package edu.touro.las.mcon364.func_prog.homework;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 import java.util.function.*;
 
 /**
@@ -44,7 +46,11 @@ public class SmartDataEngine {
             Function<T, R> mapper,
             Consumer<R> consumer
     ) {
-        // TODO
+        for (T value : input) {
+            if (filter.test(value)) {
+                consumer.accept(mapper.apply(value));
+            }
+        }
     }
 
     // ============================================================
@@ -59,8 +65,10 @@ public class SmartDataEngine {
      * - Otherwise return Optional.of(result)
      */
     public static Optional<Double> safeDivide(double a, double b) {
-        // TODO
-        return Optional.empty();
+        if (b == 0.0 ) {
+            return Optional.empty();
+        } else
+            return Optional.of(a/b);
     }
 
     /**
@@ -78,9 +86,14 @@ public class SmartDataEngine {
      *  - Use orElse(...) to provide a default value when empty.
      */
     public static double processDivision(double a, double b) {
-        // TODO
-        return 0;
-    }
+        Optional<Double> divide = safeDivide(a, b);
+        if (divide.isPresent()) {
+            return divide.get() * 10;
+        } else
+            return -1.0;
+        }
+
+
 
     // ============================================================
     // PART 3 — DATA TYPE ROUTER (Pattern Matching Switch)
@@ -109,7 +122,13 @@ public class SmartDataEngine {
         //     default -> ...
         // };
 
-        return null;
+        return switch (input) {
+            case Integer i -> i * i;
+            case String s -> s.toUpperCase();
+            case Double d -> Math.round(d);
+            default ->  "Unsupported";
+        };
+        //return input;
     }
 
     // ============================================================
@@ -146,8 +165,15 @@ public class SmartDataEngine {
      */
 
     public static Function<String, Integer> buildStringLengthPipeline() {
-        // TODO
-        return null;
+//        Function<String, Integer> trim = t -> {
+//            String temp = t.trim().toLowerCase();
+//            return temp.length();
+//        };
+//        return trim;
+        Function<String, String> trim = t -> t.trim();
+        Function<String, String> lower = l -> l.toLowerCase();
+        Function<String, Integer> length = s -> s.length();
+        return trim.andThen(lower).andThen(length);
     }
 
     // ============================================================
@@ -187,7 +213,17 @@ public class SmartDataEngine {
      */
 
     public static void runScoreProcessor() {
-        // TODO
+        Random random = new Random();
+        Supplier<Integer> generate10 = () -> random.nextInt(100) + 1;
+        Predicate<Integer> filter = i -> i > 50;
+        Function<Integer, String> convert = c -> "Score: " + c;
+        Consumer<String> consumer = System.out::println;
+
+        List<Integer> scores = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            scores.add(generate10.get());
+        }
+        pipeline(scores, filter, convert, consumer);
     }
 
 }
